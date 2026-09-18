@@ -14,6 +14,18 @@ consumo di token e rende il lavoro scalabile.
   riscrivere file interi o rigenerare codice identico a ogni richiesta.
 - Obiettivo: ogni automazione scritta va pensata per essere riutilizzabile nelle
   sessioni successive, non usa-e-getta.
+- **Tool/percorsi da usare sempre per questo progetto** (elenco di riferimento,
+  aggiornare quando cambia qualcosa):
+  - Toolbox Python: `automation\cmspush2balfolio_tools.py` (import `cmspush2balfolio_tools as site`)
+    — `PROJECT_PATH = C:\Users\mirco\Desktop\crazyweb`, `SITE_URL = https://cialdecompatibili-netizen.github.io/crazyweb/`
+  - Esecuzione: `Desktop Commander:start_process` con `python -c "..."` (mai bash_tool sandbox — niente auth git)
+  - Push: `git pull --rebase origin main` PRIMA di `git push` (il remote riceve spesso commit
+    da altri strumenti/admin — pull-rebase evita il "rejected: fetch first")
+  - Editing file esistenti: SEMPRE `Desktop Commander:edit_block` (old_string/new_string chirurgico)
+  - Verifica live: `site.verify_live()` oppure http GET diretto sull'URL sopra
+- **REGOLA AGGIORNAMENTO** — ogni volta che si modifica qualcosa nel progetto
+  (nuovo contenuto, fix, nuovo tool/path usato), aggiornare SUBITO questo CLAUDE.md
+  (sezione pertinente) con edit chirurgico. Mai lasciare il file disallineato.
 
 ## 🚩 PROGETTO MIRCO — cmspush2balfolio (leggi questa sezione prima di tutto)
 
